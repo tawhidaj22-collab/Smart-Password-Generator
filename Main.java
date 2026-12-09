@@ -17,22 +17,19 @@ public class Main {
         System.out.print("Include special characters? (true/false): ");
         boolean useSpecialChars = input.nextBoolean();
 
-        // Create Password Generator
-        PasswordGenerator generator =
-                new PasswordGenerator(length, useNumbers, useSpecialChars);
+        
+        PasswordGenerator generator = new PasswordGenerator(length, useNumbers, useSpecialChars);
 
-        // Generate Password
+       
         String password = generator.generatePassword();
 
         System.out.println("\nGenerated Password: " + password);
         System.out.println("Password Length: " + password.length());
-
-        // Check Password Strength
         String strength = PasswordStrengthChecker.checkStrength(password);
 
         System.out.println("Password Strength: " + strength);
 
-        // Testing
+        
         if (password.length() == length) {
             System.out.println("Test Result: PASS");
         } else {
