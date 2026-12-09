@@ -1,12 +1,16 @@
+
 public class PasswordStrengthChecker {
 
+    // Check Password Strength
     public static String checkStrength(String password) {
 
+        // Initialize Character Variables
         boolean hasUpper = false;
         boolean hasLower = false;
         boolean hasNumber = false;
         boolean hasSpecial = false;
 
+        // Check Password Characters
         for (int i = 0; i < password.length(); i++) {
 
             char ch = password.charAt(i);
@@ -25,8 +29,10 @@ public class PasswordStrengthChecker {
             }
         }
 
+        // Initialize Password Score
         int score = 0;
 
+        // Check Password Length
         if (password.length() >= 8) {
             score++;
         }
@@ -35,18 +41,22 @@ public class PasswordStrengthChecker {
             score++;
         }
 
+        // Check Uppercase and Lowercase
         if (hasUpper && hasLower) {
             score++;
         }
 
+        // Check Numbers
         if (hasNumber) {
             score++;
         }
 
+        // Check Special Characters
         if (hasSpecial) {
             score++;
         }
 
+        // Return Password Strength
         if (score >= 4) {
             return "Strong";
         }
