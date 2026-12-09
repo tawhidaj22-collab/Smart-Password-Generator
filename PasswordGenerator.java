@@ -6,7 +6,7 @@ public class PasswordGenerator {
     private boolean useNumbers;
     private boolean useSpecialChars;
 
-    // Constructor
+    
     public PasswordGenerator(int length, boolean useNumbers,
                              boolean useSpecialChars) {
         this.length = length;
@@ -14,18 +14,18 @@ public class PasswordGenerator {
         this.useSpecialChars = useSpecialChars;
     }
 
-    // Generate Password
+    
     public String generatePassword() {
 
         String chars =
             "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
-        // Add Numbers
+        
         if (useNumbers) {
             chars += "0123456789";
         }
 
-        // Add Special Characters
+        
         if (useSpecialChars) {
             chars += "!@#$%^&*";
         }
