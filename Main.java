@@ -1,26 +1,44 @@
+
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("===== Smart Password Generator =====");
 
         System.out.print("Enter password length: ");
-        int length = sc.nextInt();
+        int length = input.nextInt();
 
-        System.out.print("Use numbers? (true/false): ");
-        boolean numbers = sc.nextBoolean();
+        System.out.print("Include numbers? (true/false): ");
+        boolean useNumbers = input.nextBoolean();
 
-        System.out.print("Use special characters? (true/false): ");
-        boolean special = sc.nextBoolean();
+        System.out.print("Include special characters? (true/false): ");
+        boolean useSpecialChars = input.nextBoolean();
 
-        PasswordGenerator pg = new PasswordGenerator(length, numbers, special);
+        // Create Password Generator
+        PasswordGenerator generator =
+                new PasswordGenerator(length, useNumbers, useSpecialChars);
 
-        String password = pg.generatePassword();
+        // Generate Password
+        String password = generator.generatePassword();
 
         System.out.println("\nGenerated Password: " + password);
-        System.out.println("Strength: " +
-                PasswordStrengthChecker.checkStrength(password));
+        System.out.println("Password Length: " + password.length());
 
-        sc.close();
+        // Check Password Strength
+        String strength = PasswordStrengthChecker.checkStrength(password);
+
+        System.out.println("Password Strength: " + strength);
+
+        // Testing
+        if (password.length() == length) {
+            System.out.println("Test Result: PASS");
+        } else {
+            System.out.println("Test Result: FAIL");
+        }
+
+        input.close();
     }
 }
