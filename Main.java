@@ -1,41 +1,103 @@
 
-import java.util.Scanner;
+import javax.swing.*;
+import java.awt.*;
 
 public class Main {
+
     public static void main(String[] args) {
 
-        Scanner input = new Scanner(System.in);
+        JFrame frame = new JFrame("Smart Password Generator");
+        frame.setSize(500, 500);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
 
-        System.out.println("===== Smart Password Generator =====");
+        JPanel panel = new JPanel();
+        panel.setLayout(new GridLayout(9, 1, 10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
 
-        System.out.print("Enter password length: ");
-        int length = input.nextInt();
+        JLabel title = new JLabel("Smart Password Generator");
+        title.setFont(new Font("Arial", Font.BOLD, 22));
+        title.setHorizontalAlignment(JLabel.CENTER);
 
-        System.out.print("Include numbers? (true/false): ");
-        boolean useNumbers = input.nextBoolean();
+        JLabel lengthLabel = new JLabel("Enter Password Length:");
+        JTextField lengthField = new JTextField();
 
-        System.out.print("Include special characters? (true/false): ");
-        boolean useSpecialChars = input.nextBoolean();
+        JCheckBox numbers = new JCheckBox("Include Numbers");
+        JCheckBox special = new JCheckBox("Include Special Characters");
 
-        
-        PasswordGenerator generator = new PasswordGenerator(length, useNumbers, useSpecialChars);
+        JButton generateButton = new JButton("Generate Password");
 
-       
-        String password = generator.generatePassword();
+        JLabel resultLabel = new JLabel("Generated Password:");
+        JTextField resultField = new JTextField();
+        resultField.setEditable(false);
 
-        System.out.println("\nGenerated Password: " + password);
-        System.out.println("Password Length: " + password.length());
-        String strength = PasswordStrengthChecker.checkStrength(password);
+        JLabel strengthLabel = new JLabel("Password Strength: ");
+        JLabel statusLabel = new JLabel("Status: Waiting");
 
-        System.out.println("Password Strength: " + strength);
+        generateButton.addActionListener(e -> {
 
-        
-        if (password.length() == length) {
-            System.out.println("Test Result: PASS");
-        } else {
-            System.out.println("Test Result: FAIL");
-        }
+            try {
+                int length = Integer.parseInt(lengthField.getText());
 
-        input.close();
+                if (length < 1) {
+                    JOptionPane.showMessageDialog(frame,
+                            "Length must be greater than 0!");
+                    return;
+                }
+
+                boolean useNumbers = numbers.isSelected();
+                boolean useSpecialChars = special.isSelected();
+
+                PasswordGenerator pg = new PasswordGenerator(
+                        length, useNumbers, useSpecialChars);
+
+                String password = pg.generatePassword();
+
+                resultField.setText(password);
+
+                int score = 0;
+
+                if (password.length() >= 8)
+                    score++;
+
+                if (password.matches(".*[A-Z].*"))
+                    score++;
+
+                if (password.matches(".*[a-z].*"))
+                    score++;
+
+                if (password.matches(".*[0-9].*"))
+                    score++;
+
+                if (password.matches(".*[^a-zA-Z0-9].*"))
+                    score++;
+
+                if (score >= 4) {
+                    strengthLabel.setText("Password Strength: Strong");
+                    statusLabel.setText("Status: PASS");
+                } else {
+                    strengthLabel.setText("Password Strength: Weak");
+                    statusLabel.setText("Status: FAIL");
+                }
+
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(frame,
+                        "Please enter a valid password length!");
+            }
+        });
+
+        panel.add(title);
+        panel.add(lengthLabel);
+        panel.add(lengthField);
+        panel.add(numbers);
+        panel.add(special);
+        panel.add(generateButton);
+        panel.add(resultLabel);
+        panel.add(resultField);
+        panel.add(strengthLabel);
+        panel.add(statusLabel);
+
+        frame.add(panel);
+        frame.setVisible(true);
     }
 }
